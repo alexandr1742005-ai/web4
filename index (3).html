@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALEX.DEV - Интерактивное Портфолио</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap');
+        
+        :root {
+            --bg: #050505;
+            --neon: #00ffcc;
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; cursor: none; }
+        
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: var(--bg);
+            color: #fff;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(0, 255, 204, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 85% 30%, rgba(138, 43, 226, 0.08) 0%, transparent 50%);
+        }
+
+        /* Custom Cursor */
+        .cursor-dot, .cursor-outline {
+            position: fixed; top: 0; left: 0; transform: translate(-50%, -50%);
+            border-radius: 50%; z-index: 9999; pointer-events: none;
+        }
+        .cursor-dot { width: 8px; height: 8px; background-color: var(--neon); }
+        .cursor-outline {
+            width: 40px; height: 40px; border: 2px solid var(--neon);
+            transition: width 0.2s, height 0.2s, background-color 0.2s;
+        }
+
+        /* Nav */
+        nav { padding: 2rem 5vw; display: flex; justify-content: space-between; position: fixed; width: 100%; z-index: 100; mix-blend-mode: difference; }
+        .logo { font-size: 1.5rem; font-weight: 700; letter-spacing: 2px; }
+        .logo span { color: var(--neon); }
+
+        /* Container */
+        .container { padding: 0 5vw; }
+
+        /* Hero */
+        .hero { height: 100vh; display: flex; flex-direction: column; justify-content: center; position: relative; }
+        .hero-title { font-size: clamp(3rem, 8vw, 7rem); line-height: 1; margin-bottom: 1rem; }
+        .typewriter-wrapper { font-size: clamp(1.2rem, 3vw, 2rem); color: #888; height: 2.5rem; }
+        .typewriter-text { color: var(--neon); border-right: 2px solid var(--neon); padding-right: 5px; animation: blink 0.75s step-end infinite; }
+        
+        @keyframes blink { 50% { border-color: transparent; } }
+
+        /* Scroll indicator */
+        .scroll-down {
+            position: absolute; bottom: 2rem; left: 5vw; display: flex; align-items: center; gap: 1rem;
+            color: #555; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 2px;
+        }
+        .scroll-line { width: 50px; height: 1px; background: #555; position: relative; overflow: hidden; }
+        .scroll-line::after {
+            content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: var(--neon);
+            animation: scrollLine 2s ease-in-out infinite;
+        }
+        @keyframes scrollLine { to { left: 100%; } }
+
+        /* Projects Section */
+        .section-title { font-size: 3rem; margin: 10vh 0 5vh; }
+        .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem; padding-bottom: 10vh; }
+        
+        /* Glassmorphism Card */
+        .card {
+            background: var(--glass); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border); border-radius: 20px; padding: 2rem;
+            min-height: 400px; display: flex; flex-direction: column; justify-content: flex-end;
+            transition: transform 0.3s, border-color 0.3s; position: relative; overflow: hidden;
+        }
+        .card::before {
+            content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+            opacity: 0; transition: opacity 0.5s; pointer-events: none;
+        }
+        .card:hover { transform: translateY(-10px); border-color: var(--neon); }
+        .card:hover::before { opacity: 1; }
+        .card h3 { font-size: 2rem; margin-bottom: 0.5rem; z-index: 1; }
+        .card p { color: #aaa; z-index: 1; }
+
+        /* Reveal Animations */
+        .reveal { opacity: 0; transform: translateY(50px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot" id="cursor-dot"></div>
+    <div class="cursor-outline" id="cursor-outline"></div>
+
+    <nav>
+        <div class="logo">ALEX<span>.</span>DEV</div>
+        <div>[ МЕНЮ ]</div>
+    </nav>
+
+    <div class="container">
+        <section class="hero">
+            <h1 class="hero-title">Создаю<br>Цифровой Опыт</h1>
+            <div class="typewriter-wrapper">
+                Я <span class="typewriter-text"></span>
+            </div>
+            <div class="scroll-down">
+                Прокрутить вниз <div class="scroll-line"></div>
+            </div>
+        </section>
+
+        <section class="projects">
+            <h2 class="section-title reveal">Избранные Проекты</h2>
+            <div class="projects-grid">
+                <div class="card reveal" data-hover="link">
+                    <h3>Cyberpunk UI</h3>
+                    <p>Концепт интерфейса для VR-игры с использованием WebGL.</p>
+                </div>
+                <div class="card reveal" style="transition-delay: 0.1s;" data-hover="link">
+                    <h3>Neo-Bank</h3>
+                    <p>Мобильное банковское приложение нового поколения.</p>
+                </div>
+                <div class="card reveal" style="transition-delay: 0.2s;" data-hover="link">
+                    <h3>Holo-Tech</h3>
+                    <p>Промо-сайт с тяжелыми 3D анимациями и шейдерами.</p>
+                </div>
+                <div class="card reveal" data-hover="link">
+                    <h3>Aura Platform</h3>
+                    <p>SaaS платформа для анализа данных с помощью ИИ.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Custom Cursor Logic
+        const dot = document.getElementById('cursor-dot');
+        const outline = document.getElementById('cursor-outline');
+
+        window.addEventListener('mousemove', (e) => {
+            const posX = e.clientX;
+            const posY = e.clientY;
+
+            dot.style.left = `${posX}px`;
+            dot.style.top = `${posY}px`;
+            
+            // Add a slight delay to the outline for a smooth effect
+            outline.animate({
+                left: `${posX}px`,
+                top: `${posY}px`
+            }, { duration: 500, fill: "forwards" });
+        });
+
+        // Hover effect for links/cards
+        const interactiveElements = document.querySelectorAll('[data-hover="link"]');
+        interactiveElements.forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                outline.style.width = '60px';
+                outline.style.height = '60px';
+                outline.style.backgroundColor = 'rgba(0, 255, 204, 0.1)';
+            });
+            el.addEventListener('mouseleave', () => {
+                outline.style.width = '40px';
+                outline.style.height = '40px';
+                outline.style.backgroundColor = 'transparent';
+            });
+        });
+
+        // Typewriter Effect
+        const words = ["Креативный Разработчик", "UI/UX Дизайнер", "WebGL Энтузиаст"];
+        let i = 0;
+        let timer;
+        const typewriterEl = document.querySelector('.typewriter-text');
+
+        function typingEffect() {
+            let word = words[i].split("");
+            var loopTyping = function() {
+                if (word.length > 0) {
+                    typewriterEl.innerHTML += word.shift();
+                } else {
+                    setTimeout(deletingEffect, 2000);
+                    return false;
+                };
+                timer = setTimeout(loopTyping, 100);
+            };
+            loopTyping();
+        }
+
+        function deletingEffect() {
+            let word = words[i].split("");
+            var loopDeleting = function() {
+                if (word.length > 0) {
+                    word.pop();
+                    typewriterEl.innerHTML = word.join("");
+                } else {
+                    if (words.length > (i + 1)) { i++; } else { i = 0; };
+                    typingEffect();
+                    return false;
+                };
+                timer = setTimeout(loopDeleting, 50);
+            };
+            loopDeleting();
+        }
+        typingEffect();
+
+        // Reveal Animations on Scroll
+        const reveals = document.querySelectorAll('.reveal');
+        const revealOptions = { threshold: 0.1, rootMargin: "0px 0px -50px 0px" };
+
+        const revealObserver = new IntersectionObserver(function(entries, observer) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('active');
+                observer.unobserve(entry.target);
+            });
+        }, revealOptions);
+
+        reveals.forEach(reveal => {
+            revealObserver.observe(reveal);
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9fed2244ed4f141d',t:'MTc3OTI5ODkwMw=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
