@@ -6,22 +6,22 @@
     <title>ALEX.DEV - Интерактивное Портфолио</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap');
-        
+
         :root {
             --bg: #050505;
             --neon: #00ffcc;
             --glass: rgba(255, 255, 255, 0.05);
             --glass-border: rgba(255, 255, 255, 0.1);
         }
-        
+
         * { margin: 0; padding: 0; box-sizing: border-box; cursor: none; }
-        
+
         body {
             font-family: 'Space Grotesk', sans-serif;
             background-color: var(--bg);
             color: #fff;
             overflow-x: hidden;
-            background-image: 
+            background-image:
                 radial-gradient(circle at 15% 50%, rgba(0, 255, 204, 0.08) 0%, transparent 50%),
                 radial-gradient(circle at 85% 30%, rgba(138, 43, 226, 0.08) 0%, transparent 50%);
         }
@@ -50,7 +50,7 @@
         .hero-title { font-size: clamp(3rem, 8vw, 7rem); line-height: 1; margin-bottom: 1rem; }
         .typewriter-wrapper { font-size: clamp(1.2rem, 3vw, 2rem); color: #888; height: 2.5rem; }
         .typewriter-text { color: var(--neon); border-right: 2px solid var(--neon); padding-right: 5px; animation: blink 0.75s step-end infinite; }
-        
+
         @keyframes blink { 50% { border-color: transparent; } }
 
         /* Scroll indicator */
@@ -68,7 +68,7 @@
         /* Projects Section */
         .section-title { font-size: 3rem; margin: 10vh 0 5vh; }
         .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem; padding-bottom: 10vh; }
-        
+
         /* Glassmorphism Card */
         .card {
             background: var(--glass); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
@@ -147,7 +147,7 @@
 
             dot.style.left = `${posX}px`;
             dot.style.top = `${posY}px`;
-            
+
             // Add a slight delay to the outline for a smooth effect
             outline.animate({
                 left: `${posX}px`,
@@ -223,5 +223,5 @@
             revealObserver.observe(reveal);
         });
     </script>
-<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9fed2244ed4f141d',t:'MTc3OTI5ODkwMw=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</body>
 </html>
